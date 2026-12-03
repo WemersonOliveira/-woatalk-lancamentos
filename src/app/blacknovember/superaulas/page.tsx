@@ -222,8 +222,9 @@ export default function Home() {
             </div>
 
             <p className="section-footnote">
-              Os quatro PDFs já estão disponíveis.
-              Assista à Aula 01; novos vídeos em breve.
+              Três gravações e quatro materiais didáticos disponíveis.
+              Assista às aulas 01, 03 e 04. A Aula 02 está sem gravação,
+              mas seu material em PDF está disponível.
             </p>
           </section>
 
@@ -327,13 +328,6 @@ export default function Home() {
         </span>
       </footer>
 
-      <div className="review-banner">
-        PRÉVIA PARA REVISÃO{" "}
-        <span>
-          Vídeos das aulas 02 a 04 em breve.
-          Página ainda não publicada.
-        </span>
-      </div>
     </>
   );
 }

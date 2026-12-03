@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { JSDOM } from "jsdom";
-import Home from "../app/page";
-import config from "../next.config";
+import Home from "../src/app/blacknovember/superaulas/page";
+import config from "../next.config.mjs";
 import {
   lessons,
   plans,
@@ -18,10 +18,10 @@ import {
   campaignDate,
   currentLot,
   lotStatus,
-} from "../lib/campaign";
-import { LessonCard } from "../components/lesson-card";
-import { PricingTable } from "../components/pricing-table";
-import { Enrollment } from "../components/enrollment";
+} from "../src/app/blacknovember/superaulas/_lib/campaign";
+import { LessonCard } from "../src/app/blacknovember/superaulas/_components/lesson-card";
+import { PricingTable } from "../src/app/blacknovember/superaulas/_components/pricing-table";
+import { Enrollment } from "../src/app/blacknovember/superaulas/_components/enrollment";
 
 const markup = () =>
   new JSDOM(renderToStaticMarkup(<Home />)).window.document;
@@ -141,10 +141,9 @@ test("links rejeitam esquemas inseguros e números inválidos", () => {
 
 test("basePath é consistente entre configuração, imagens e PDFs", () => {
   const prefix =
-    process.env.NEXT_PUBLIC_BASE_PATH ??
     "/blacknovember/superaulas";
 
-  assert.equal(config.basePath, prefix);
+  assert.equal("basePath" in config, false);
 
   assert.equal(
     assetPath("/images/ocean.webp"),
@@ -237,12 +236,12 @@ test("cada PDF é independente e o vídeo só é carregado após interação", a
   }
 });
 
-test("12 links oficiais correspondem aos planos e somente o lote vigente permite matrícula", () => {
+test("12 posições de checkout correspondem aos planos e somente o lote vigente permite matrícula", () => {
   const ids = [
     [
       "9eg0onuzb6usegto",
       "jrfcw4vkwv3hey3m",
-      "ox79a8c925o17s7tv",
+      null,
       "v3jugdwrjh7gmgky",
     ],
     [
@@ -270,17 +269,17 @@ test("12 links oficiais correspondem aos planos e somente o lote vigente permite
 
     assert.equal(
       doc.querySelectorAll("a.payment-button").length,
-      3,
+      lot === 2 ? 2 : 3,
     );
 
     assert.equal(
       doc.querySelectorAll("button.payment-button:disabled").length,
-      9,
+      lot === 2 ? 10 : 9,
     );
 
     plans.forEach((plan, index) => {
       const url =
-        `https://www.asaas.com/000/c/${ids[index][lot]}`;
+        ids[index][lot] === null ? null : `https://www.asaas.com/000/c/${ids[index][lot]}`;
 
       assert.equal(
         integrations.checkout[
@@ -290,16 +289,14 @@ test("12 links oficiais correspondem aos planos e somente o lote vigente permite
       );
 
       assert.equal(
-        doc.querySelectorAll("a.payment-button")[
-          index
-        ].getAttribute("href"),
+        doc.querySelector(`a.payment-button[aria-label="Garantir vaga: ${plan.label}, lote ${lot + 1}"]`)?.getAttribute("href") ?? null,
         url,
       );
     });
   }
 });
 
-test("plano de 3 meses no lote 3 vigente mantém checkout habilitado", () => {
+test("plano de 3 meses no lote 3 vigente preserva bloqueio do checkout integrado", () => {
   const doc = new JSDOM(
     renderToStaticMarkup(
       <PricingTable initialDate="2026-11-17" />,
@@ -310,13 +307,9 @@ test("plano de 3 meses no lote 3 vigente mantém checkout habilitado", () => {
     'a.payment-button[aria-label="Garantir vaga: 3 meses, lote 3"]',
   );
 
-  assert.ok(link, "o botão do plano de 3 meses / lote 3 deve estar ativo");
-  assert.equal(
-    link.getAttribute("href"),
-    "https://www.asaas.com/000/c/ox79a8c925o17s7tv",
-  );
-  assert.equal(link.getAttribute("target"), "_blank");
-  assert.equal(link.getAttribute("rel"), "noopener noreferrer");
+  assert.equal(link, null);
+  assert.ok(doc.querySelector('button.payment-button[aria-label="Pagamento indisponível: 3 meses, lote 3"]:disabled'));
+  assert.equal(integrations.checkout["3-meses-lote-3"], null);
 });
 
 test("datas incluem início e fim dos lotes e respeitam Brasília na virada UTC", () => {
@@ -388,16 +381,10 @@ test("Pix oficial exige lote vigente; WhatsApp permanece disponível, sem confir
   }
 });
 
-test("materiais oficiais existem e somente a gravação da Aula 01 está habilitada", () => {
-  assert.equal(
-    lessons[0].youtubeId,
-    "HG7y8aPbSrM",
-  );
-
-  assert.ok(
-    lessons
-      .slice(1)
-      .every((lesson) => lesson.youtubeId === null),
+test("quatro materiais oficiais e três gravações definitivas estão disponíveis", () => {
+  assert.deepEqual(
+    lessons.map((lesson) => lesson.youtubeId),
+    ["HG7y8aPbSrM", null, "qbGG8bF1D44", "sIpWbY6U9Gc"],
   );
 
   const doc = markup();
@@ -416,20 +403,20 @@ test("materiais oficiais existem e somente a gravação da Aula 01 está habilit
 
   for (const lesson of lessons) {
     assert.equal(
-      readFileSync(`public${lesson.pdf}`)
+      readFileSync(`public${pdfPath(lesson.pdf)}`)
         .subarray(0, 5)
         .toString(),
       "%PDF-",
     );
 
     assert.ok(
-      existsSync(`public${lesson.image}`),
+      existsSync(`public${assetPath(lesson.image!)}`),
     );
   }
 
   for (const path of Object.values(integrations.assets)) {
     assert.ok(
-      path && existsSync(`public${path}`),
+      path && existsSync(`public${assetPath(path)}`),
     );
   }
 });

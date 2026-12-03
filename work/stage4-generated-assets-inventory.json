@@ -1,0 +1,132 @@
+[
+  {
+    "path": "public/blacknovember/images/eagle-3d.webp",
+    "bytes": 127228,
+    "sha256": "d626766be7868848f6d20dd668791e0d70510ff7bf0439b003b63901d0f3fce3"
+  },
+  {
+    "path": "public/blacknovember/images/eagle-sunset.webp",
+    "bytes": 39704,
+    "sha256": "c1f9d9463dabd013f9b8772182def0974b2cc16ed1be51bc8fee4f49d2c05338"
+  },
+  {
+    "path": "public/blacknovember/images/eagle.webp",
+    "bytes": 81474,
+    "sha256": "d645f4d82f5b4af33a9ddbf3799d2e39d827403a894bd64a1d119af5c79c6cea"
+  },
+  {
+    "path": "public/blacknovember/images/flags/es.svg",
+    "bytes": 81502,
+    "sha256": "d37f54eda66065acad575bebd04a85c974493e5c0bc0f05ab5b0a1c1b2cce7a7"
+  },
+  {
+    "path": "public/blacknovember/images/flags/fr.svg",
+    "bytes": 236,
+    "sha256": "2dae22c94c898e9b3bfefac18309a35eaa0049c9e8d20ea2d572463739e49eee"
+  },
+  {
+    "path": "public/blacknovember/images/flags/it.svg",
+    "bytes": 296,
+    "sha256": "f242a38036ad87c9fbc7db1b901bbc273da0c10812f783485862bce3fa547a97"
+  },
+  {
+    "path": "public/blacknovember/images/flags/LICENSE.txt",
+    "bytes": 1108,
+    "sha256": "fc0231ccb89981e55d600f3015d8ae43adea79b2cf636da976b643d476b10336"
+  },
+  {
+    "path": "public/blacknovember/images/flags/README.md",
+    "bytes": 311,
+    "sha256": "061e99d4ef33a939ff0e07e80c3721bb445e33dc045d1543f33ad49fedd27c34"
+  },
+  {
+    "path": "public/blacknovember/images/flags/ru.svg",
+    "bytes": 230,
+    "sha256": "a2133cff2b389e4a2fd082b13650236ab84bf12af03a3659cdaa10d97341499c"
+  },
+  {
+    "path": "public/blacknovember/images/flags/us.svg",
+    "bytes": 657,
+    "sha256": "eb8f6fec109a1d935232edb6e74000faa6d7aaa3791def50c9b9c9eb46e6b9aa"
+  },
+  {
+    "path": "public/blacknovember/images/galaxias.png",
+    "bytes": 2687269,
+    "sha256": "d0a78cd3409ef0f1df3cfe09f003fd68330a8e659f805c99e1445039336abf8f"
+  },
+  {
+    "path": "public/blacknovember/images/galaxy.webp",
+    "bytes": 15314,
+    "sha256": "2a14ee25e99ac5bd8caafdf91552621e698055e91555c9aab517914438918d88"
+  },
+  {
+    "path": "public/blacknovember/images/logo-woa-transparent.png",
+    "bytes": 160786,
+    "sha256": "4421b885065747856a6cdd6226ba5e054fffd4397f6a63ff52526f8e44bb43c8"
+  },
+  {
+    "path": "public/blacknovember/images/logo-woa.jpeg",
+    "bytes": 71830,
+    "sha256": "3ec6d9dc4d0d4f826d276a086827e50906da4199cae65e1476745b7318cf03d6"
+  },
+  {
+    "path": "public/blacknovember/images/ocean-floor.webp",
+    "bytes": 28412,
+    "sha256": "d77d8a172386cf809f0d4c9b584e6286026f036fe0e6377a3a1f4dc07e3b9816"
+  },
+  {
+    "path": "public/blacknovember/images/ocean-mobile.webp",
+    "bytes": 34192,
+    "sha256": "2fc4eb8d0092deabe30cb695d3bac2178664c7dfd80f12572bcfe874ae68e881"
+  },
+  {
+    "path": "public/blacknovember/images/ocean.webp",
+    "bytes": 23632,
+    "sha256": "1daa245e12623ce6558461848d4ccc3d0188baa02f438dd87d5dc35ed38a0b9e"
+  },
+  {
+    "path": "public/blacknovember/images/oceanos.png",
+    "bytes": 1880100,
+    "sha256": "439ab7e7463494dc6b16f07ee107ad317662eae0712403d9fd05f9a4573975d0"
+  },
+  {
+    "path": "public/blacknovember/images/README.md",
+    "bytes": 1397,
+    "sha256": "b7bad57fb555922030927afc260e3375727ff8ce5924dda0e2571bbeca5330fd"
+  },
+  {
+    "path": "public/blacknovember/images/terra.png",
+    "bytes": 2522689,
+    "sha256": "0a66e30e9c434e9c384f9ca1e389e7c33cd9f4e7f85e9731daa90c36107171d8"
+  },
+  {
+    "path": "public/blacknovember/images/woa-galaxias.webp",
+    "bytes": 395496,
+    "sha256": "c7ed5f15266966713704546795c957c541b292ea2ffedb8c96f2369f0bdb84b7"
+  },
+  {
+    "path": "public/blacknovember/images/woa-oceano.webp",
+    "bytes": 238798,
+    "sha256": "0a00942f85d391036fa9870bed6ff0a2e69d3ba457ea69297bda4195465e8cfb"
+  },
+  {
+    "path": "public/blacknovember/images/woa-talk-logo.webp",
+    "bytes": 46800,
+    "sha256": "4eb63898cc975d57dc572ee8e5bb3b9c21d750f47cf53fe8241d994d35c453ca"
+  },
+  {
+    "path": "public/blacknovember/images/woa-terra.webp",
+    "bytes": 387288,
+    "sha256": "169f8aae0467cd95ff695a73ffcca6b3d15dbdc2a96830f99010ceb038c01efc"
+  },
+  {
+    "path": "public/blacknovember/fonts/barlow-condensed-800.ttf",
+    "bytes": 110296,
+    "sha256": "724c9c25952d5f4a2d87185d9767aa006144c5f0d944dc05bf7d5d603551c260"
+  },
+  {
+    "path": "public/blacknovember/fonts/OFL-BarlowCondensed.txt",
+    "bytes": 4470,
+    "sha256": "b4cc842153e834885f3f9385ce26de4e1213d3ffbe473a6c0519e5522a8e3608"
+  }
+]
