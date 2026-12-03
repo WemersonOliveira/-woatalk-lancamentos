@@ -1,1 +1,12 @@
-{}
+{
+  "rewrites": [
+    {
+      "source": "/blacknovember/superaulas",
+      "destination": "https://woa-exclusive-superaulas.vercel.app/blacknovember/superaulas"
+    },
+    {
+      "source": "/blacknovember/superaulas/:path*",
+      "destination": "https://woa-exclusive-superaulas.vercel.app/blacknovember/superaulas/:path*"
+    }
+  ]
+}
