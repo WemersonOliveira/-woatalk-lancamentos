@@ -18,6 +18,7 @@ export default function SuperaulasLayout({ children }: Readonly<{ children: Reac
   return (
     <div className="superaulas-page-shell">
       <div className="superaulas-page">
+        <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
         {children}
         <PrivacyConsent />
       </div>

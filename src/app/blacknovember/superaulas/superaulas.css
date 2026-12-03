@@ -1744,3 +1744,33 @@
 .superaulas-page .privacy-page p{
   line-height: 1.7;
 }
+
+/* Proteção adicional contra overflow do formulário em layouts estreitos. */
+.superaulas-page .lead-section,
+.superaulas-page .lead-section > *,
+.superaulas-page .lead-form,
+.superaulas-page .lead-form fieldset,
+.superaulas-page .lead-form label {
+  min-width: 0;
+  max-width: 100%;
+}
+.superaulas-page .lead-form {
+  width: 100%;
+  box-sizing: border-box;
+}
+.superaulas-page .lead-form input:not([type="checkbox"]) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.superaulas-page .lead-form .button {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 700px) {
+  .superaulas-page .lead-form {
+    padding: clamp(16px, 4vw, 20px);
+  }
+}

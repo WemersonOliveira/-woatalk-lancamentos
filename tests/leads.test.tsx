@@ -1,10 +1,10 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readLeadConfig } from "../lib/leads/config";
-import { validateLead } from "../lib/leads/validation";
-import { handleLeadRequest } from "../lib/leads/handler";
-import { LeadForm } from "../components/lead-form";
+import { readLeadConfig } from "../src/lib/legacy-leads/config";
+import { validateLead } from "../src/app/blacknovember/superaulas/_lib/leads/validation";
+import { handleLeadRequest } from "../src/lib/legacy-leads/handler";
+import { LeadForm } from "../src/app/blacknovember/superaulas/_components/lead-form";
 import { JSDOM } from "jsdom";
 
 const config = {
@@ -313,7 +313,6 @@ test("formulário legado envia consentimento explícito, trata erro e confirma s
     assert.equal(
       input,
       `${
-        process.env.NEXT_PUBLIC_BASE_PATH ??
         "/blacknovember/superaulas"
       }/api/leads`,
     );

@@ -59,7 +59,7 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
       </div>
       <div className="lesson-footer">
         <span id={`video-pending-${lesson.id}`}>
-          {videoId ? "Pronto para dar o próximo passo?" : "Vídeo em breve"}
+          {videoId ? "Pronto para dar o próximo passo?" : "Gravação indisponível"}
         </span>
         {pdf ? (
           <a href={pdf} download>
