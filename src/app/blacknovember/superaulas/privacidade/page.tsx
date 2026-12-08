@@ -4,7 +4,7 @@ export const metadata = { title: "Privacidade | WOA Talk" };
 
 export default function Privacy() {
   return (
-    <main className="privacy-page">
+    <main id="conteudo" tabIndex={-1} className="privacy-page">
       <a href={assetPath("/")}>← Voltar às Super Aulas</a>
       <h1>Privacidade e proteção de dados</h1>
       <p>
