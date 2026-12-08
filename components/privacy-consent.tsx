@@ -1,8 +1,8 @@
-
 "use client";
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { assetPath } from "@/lib/campaign";
 
 type ConsentChoice = "accepted" | "rejected" | null;
@@ -10,9 +10,11 @@ type ConsentChoice = "accepted" | "rejected" | null;
 const CONSENT_KEY = "woa-marketing-v1";
 
 export function PrivacyConsent() {
-  const [choice, setChoice] =
-    useState<ConsentChoice>(null);
+  const pathname = usePathname();
+  const isAulasAoVivo = pathname === "/" || pathname === "/aulas-ao-vivo" || pathname === "/aulasaovivo";
+  const isBlackNovember = pathname === "/blacknovember" || pathname?.startsWith("/blacknovember/");
 
+  const [choice, setChoice] = useState<ConsentChoice>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -54,6 +56,11 @@ export function PrivacyConsent() {
       window.location.reload();
     }
   }
+
+  // As campanhas possuem interfaces de consentimento próprias.
+  // A homepage e a rota de Aulas ao Vivo não usam este Pixel.
+  if (isAulasAoVivo) return null;
+  if (isBlackNovember) return null;
 
   return (
     <>
