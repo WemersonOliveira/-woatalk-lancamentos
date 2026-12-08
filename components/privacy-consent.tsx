@@ -3,6 +3,7 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { assetPath } from "@/lib/campaign";
 
 type ConsentChoice = "accepted" | "rejected" | null;
@@ -10,9 +11,10 @@ type ConsentChoice = "accepted" | "rejected" | null;
 const CONSENT_KEY = "woa-marketing-v1";
 
 export function PrivacyConsent() {
-  const [choice, setChoice] =
-    useState<ConsentChoice>(null);
+  const pathname = usePathname();
+  const isAulasAoVivo = pathname === "/aulas-ao-vivo";
 
+  const [choice, setChoice] = useState<ConsentChoice>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -54,6 +56,10 @@ export function PrivacyConsent() {
       window.location.reload();
     }
   }
+
+  // O consentimento de marketing e o Pixel não devem aparecer
+  // na página independente de Aulas ao Vivo.
+  if (isAulasAoVivo) return null;
 
   return (
     <>
