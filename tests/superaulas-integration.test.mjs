@@ -4,6 +4,12 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
+test('o endereço oficial preserva a página e o layout da Superaulas publicada', () => {
+  for (const file of ['page.tsx', 'layout.tsx']) {
+    assert.equal(read(`app/superaulas/${file}`), read(`app/blacknovember/superaulas/${file}`));
+  }
+});
+
 test('Superaulas está integrada como rota interna do projeto principal', () => {
   assert.ok(existsSync(new URL('../src/app/blacknovember/superaulas/page.tsx', import.meta.url)));
   assert.ok(existsSync(new URL('../src/app/blacknovember/superaulas/api/leads/route.ts', import.meta.url)));

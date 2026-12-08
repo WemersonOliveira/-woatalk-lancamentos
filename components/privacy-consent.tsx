@@ -60,7 +60,7 @@ export function PrivacyConsent() {
   // As campanhas possuem interfaces de consentimento próprias.
   // A homepage e a rota de Aulas ao Vivo não usam este Pixel.
   if (isAulasAoVivo) return null;
-  if (isBlackNovember) return null;
+  if (isBlackNovember || pathname === "/superaulas") return null;
 
   return (
     <>
