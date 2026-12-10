@@ -6,7 +6,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 
 test('o endereço oficial preserva a página e o layout da Superaulas publicada', () => {
   for (const file of ['page.tsx', 'layout.tsx']) {
-    assert.equal(read(`app/superaulas/${file}`), read(`app/blacknovember/superaulas/${file}`));
+    assert.equal(read(`app/superaulas/${file}`).replace(/\r\n/g, "\n"), read(`app/blacknovember/superaulas/${file}`).replace(/\r\n/g, "\n"));
   }
 });
 
