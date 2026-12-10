@@ -8,7 +8,7 @@ export default function Confirmation() {
   const link = getWhatsAppGroupUrl();
   return (
     <>
-      <main id="conteudo" tabIndex={-1} className="confirmation">
+      <main className="confirmation">
         <div className="wrap narrow">
           <img
             className="confirmation-logo"

@@ -10,7 +10,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <main id="conteudo" tabIndex={-1} className={styles.page}>
+      <main className={styles.page}>
         <article className={styles.document}>
           <a href="/blacknovember" className={styles.brand}>
             <img src="/blacknovember/images/logo-woa-transparent.png" alt="WOA Talk" width="88" height="72" />
