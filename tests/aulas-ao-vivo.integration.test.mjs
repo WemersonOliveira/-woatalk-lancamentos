@@ -7,16 +7,17 @@ const root = process.cwd();
 const read = (path) => readFileSync(join(root, path), "utf8");
 
 test("Aulas ao Vivo is a server-rendered route with its own canonical URL", () => {
-  const page = read("app/aulas-ao-vivo/page.tsx");
+  const page = read("app/aulasaovivo/page.tsx");
+  assert.equal(existsSync(join(root, "app/aulas-ao-vivo/page.tsx")), false);
   assert.doesNotMatch(page, /"use client"/);
-  assert.match(page, /canonical:\s*"https:\/\/www\.woatalk\.com\.br\/aulas-ao-vivo"/);
+  assert.match(page, /canonical:\s*"https:\/\/www\.woatalk\.com\.br\/aulasaovivo"/);
   assert.match(page, /robots:\s*\{\s*index:\s*true,\s*follow:\s*true\s*\}/);
   assert.match(page, /<main id="conteudo">/);
   assert.doesNotMatch(page, /raw\.githubusercontent\.com/);
 });
 
 test("Aulas ao Vivo references local assets already included in the project", () => {
-  const page = read("app/aulas-ao-vivo/page.tsx");
+  const page = read("app/aulasaovivo/page.tsx");
   for (const path of [
     "/aulas-ao-vivo/images/ocean.webp",
     "/aulas-ao-vivo/images/eagle-sunset.webp",
@@ -50,7 +51,7 @@ test("Aulas ao Vivo references local assets already included in the project", ()
 });
 
 test("All Aulas ao Vivo CSS selectors remain inside the page namespace", () => {
-  const css = read("app/aulas-ao-vivo/aulas-ao-vivo.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const css = read("app/aulasaovivo/aulas-ao-vivo.css").replace(/\/\*[\s\S]*?\*\//g, "");
   const blocks = [...css.matchAll(/([^{}]+)\{/g)].map((match) => match[1].trim());
   const selectors = blocks
     .filter((block) => block && !block.startsWith("@"))
