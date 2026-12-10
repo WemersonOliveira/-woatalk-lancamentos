@@ -2,8 +2,8 @@
 
 ## Escopo
 
-- Nova rota: `/aulas-ao-vivo`.
-- A rota fica em `app/aulas-ao-vivo/`, a árvore `app/` ativa neste repositório. Esta entrega não move nem remove a árvore preexistente `src/app/`.
+- Endereço canônico: https://www.woatalk.com.br/aulasaovivo. A página inicial também apresenta Aulas ao Vivo.
+- A rota fica em `app/aulasaovivo/`, a árvore `app/` ativa neste repositório. Esta entrega não move nem remove a árvore preexistente `src/app/`.
 - O CSS usa exclusivamente o namespace `.aulas-ao-vivo-page`.
 - Imagens próprias são servidas por `public/aulas-ao-vivo/images/`.
 - As quatro imagens temáticas e os quatro PDFs das aulas especiais reutilizam arquivos que já estão versionados no projeto em `public/blacknovember/superaulas/`; o código não depende mais de URLs raw de repositórios pessoais.

@@ -11,7 +11,7 @@ const CONSENT_KEY = "woa-marketing-v1";
 
 export function PrivacyConsent() {
   const pathname = usePathname();
-  const isAulasAoVivo = pathname === "/" || pathname === "/aulas-ao-vivo" || pathname === "/aulasaovivo";
+  const isAulasAoVivo = pathname === "/" || pathname === "/aulasaovivo";
   const isBlackNovember = pathname === "/blacknovember" || pathname?.startsWith("/blacknovember/");
 
   const [choice, setChoice] = useState<ConsentChoice>(null);
