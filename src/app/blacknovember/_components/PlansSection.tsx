@@ -13,7 +13,7 @@ export default function PlansSection() {
             </h2>
             <p>
               Experimente primeiro. Depois, conheça as opções para continuar
-              praticando com a WOA Educacional.
+              praticando com a <span translate="no" className="notranslate">WOA Educacional</span>.
             </p>
             <div className="plan-pills">
               <span>3 MESES</span>

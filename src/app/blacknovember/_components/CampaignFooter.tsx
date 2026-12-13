@@ -3,7 +3,7 @@ export default function CampaignFooter() {
   const privacy = getPrivacyUrl();
   return (
     <footer>
-      <strong>WOA TALK — WOA EDUCACIONAL</strong>
+      <strong translate="no" className="notranslate">WOA TALK — WOA EDUCACIONAL</strong>
       <p>Tecnologia, conteúdo e prática para sua jornada de aprendizagem.</p>
       <nav>
         {[
@@ -18,7 +18,7 @@ export default function CampaignFooter() {
           ) : null,
         )}
       </nav>
-      <small>© 2026 WOA Educacional. Todos os direitos reservados.</small>
+      <small>© 2026 <span translate="no" className="notranslate">WOA Educacional</span>. Todos os direitos reservados.</small>
     </footer>
   );
 }

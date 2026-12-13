@@ -2,7 +2,7 @@ export default function AboutSection() {
   return (
     <section className="languages-section">
       <div className="wrap">
-        <p className="eyebrow">CONHEÇA A WOA EDUCACIONAL</p>
+        <p className="eyebrow">CONHEÇA A <span translate="no" className="notranslate">WOA EDUCACIONAL</span></p>
         <h2>
           O MUNDO NÃO FALA
           <br />
