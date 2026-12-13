@@ -42,20 +42,20 @@
   max-width: 760px;
 }
 .campaign :global(h1),
-.campaign :global(h2),
+.campaign :global(h2), .campaign :global(.section-heading h2),
 .campaign :global(h3),
 .campaign :global(p) {
   margin-top: 0;
 }
 .campaign :global(h1),
-.campaign :global(h2) {
+.campaign :global(h2), .campaign :global(.section-heading h2) {
   font-family: var(--display);
   font-weight: 800;
   letter-spacing: 0.005em;
   line-height: 1.18;
   font-size: clamp(32px, 4.4vw, 54px);
 }
-.campaign :global(h2) {
+.campaign :global(h2), .campaign :global(.section-heading h2) {
   font-size: clamp(38px, 5.5vw, 68px);
   margin-bottom: 24px;
 }
@@ -160,15 +160,24 @@
   background: #07517a;
   padding: 64px 24px 0;
   overflow: hidden;
+  border-bottom: 0;
 }
 .campaign :global(.hero:before) {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
+  mask-image: none;
   background: linear-gradient(180deg, #07355318 0%, #042c4a18 48%, #061d2ef2 100%), url("/blacknovember/images/woa-oceano.webp") center center / cover;
 }
+.campaign :global(.hero:after) {
+  content: none;
+}
 .campaign :global(.hero-inner) {
+  /* Neutralize the two-column Superaulas layout from globals.css. */
+  display: block;
+  min-height: 0;
+  padding: 0;
   max-width: 880px;
   margin: auto;
   text-shadow: 0 2px 12px #002c4dd9;
@@ -355,6 +364,8 @@
   background: #082c43;
 }
 .campaign :global(.section-heading) {
+  /* Campaign headings stack vertically, unlike Superaulas headings. */
+  display: block;
   text-align: center;
   margin-bottom: 42px;
 }
@@ -369,7 +380,7 @@
 }
 .campaign :global(.feature-panel) {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: #07334ddd;
   border-radius: 24px;
   overflow: hidden;
@@ -749,6 +760,13 @@
   margin-top: 22px;
 }
 .campaign :global(footer) {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto;
   background: #061d2e;
   color: white;
   text-align: center;
@@ -758,13 +776,14 @@
 .campaign :global(footer > p) {
   font-size: 11px;
   color: #bddbea;
-  margin: 10px 0;
+  margin: 0;
 }
 .campaign :global(footer nav) {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
-  margin: 18px 0;
+  gap: 12px 24px;
+  margin: 0;
 }
 .campaign :global(footer nav a) {
   font-size: 11px;
@@ -892,7 +911,7 @@
   .campaign :global(.section-heading > p:last-child) {
     font-size: 15px;
   }
-  .campaign :global(h2) {
+  .campaign :global(h2), .campaign :global(.section-heading h2) {
     font-size: clamp(35px, 7.2vw, 50px);
   }
   .campaign :global(.feature-panel) {
@@ -1024,6 +1043,11 @@
 
 /* WOA — cenários oficiais e leitura confortável */
 .campaign :global(.benefits) {
+  /* The global .benefits grid belongs to Superaulas, not this section. */
+  display: block;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
   background: linear-gradient(180deg, #061d2ee8, #082f47db 38%, #082c43f5),
     url("/blacknovember/images/woa-oceano.webp") center top / 100% auto no-repeat;
 }
@@ -1033,8 +1057,8 @@
   background: linear-gradient(90deg, #28313cdd, #4e3d32b8, #263443dd),
     url("/blacknovember/images/woa-terra.webp") center / cover;
 }
-.campaign :global(.how-section mark), .campaign :global(.how-section .eyebrow) { color: #ffd18c; }
-.campaign :global(.next-level mark), .campaign :global(.next-level .eyebrow) { color: #d2adff; }
+.campaign :global(.how-section .eyebrow) { color: #ffd18c; }
+.campaign :global(.next-level .eyebrow) { color: #d2adff; }
 .campaign :global(.faq-section) {
   background: radial-gradient(ellipse at 80% 0%, #155a7b66, transparent 65%),
     linear-gradient(180deg, #102d49, #082c43);
@@ -1068,12 +1092,12 @@
 .campaign {
   --display: "WOA Black November Display", Impact, "Arial Narrow", Arial, sans-serif;
 }
-.campaign :global(h1), .campaign :global(h2), .campaign :global(.feature-copy h3), .campaign :global(.extras-heading h3) {
+.campaign :global(h1), .campaign :global(h2), .campaign :global(.section-heading h2), .campaign :global(.feature-copy h3), .campaign :global(.extras-heading h3) {
   font-weight: 800;
   letter-spacing: .005em;
   line-height: 1.12;
 }
-.campaign :global(h2) {
+.campaign :global(h2), .campaign :global(.section-heading h2) {
   font-size: clamp(38px, 5.2vw, 66px);
 }
 .campaign :global(mark) {
@@ -1151,7 +1175,7 @@
 }
 .campaign :global(.languages-section mark) { background: #77e5ff; color: var(--ink); }
 .campaign :global(.how-section mark) { background: #ffd18c; color: var(--ink); }
-.campaign :global(.next-level mark) { background: #d2adff; color: var(--ink); }
+.campaign :global(.next-level mark) { background: #d2adff; color: #061d2e; }
 .campaign :global(.steps li > span) {
   font-family: var(--display);
   font-size: 17px;
@@ -1191,7 +1215,7 @@
 }
 .campaign :global(.confirmation p:not(.eyebrow)) { line-height: 1.8; }
 @media (max-width: 760px) {
-  .campaign :global(h2) { font-size: clamp(34px, 8vw, 50px); line-height: 1.18; }
+  .campaign :global(h2), .campaign :global(.section-heading h2) { font-size: clamp(34px, 8vw, 50px); line-height: 1.18; }
   .campaign :global(.hero h1) { font-size: clamp(43px, 11.5vw, 76px); gap: .1em .18em; }
   .campaign :global(.hero h2) { font-size: clamp(25px, 6vw, 36px); line-height: 1.25; }
   .campaign :global(.hero h2 span) { margin-top: 8px; }

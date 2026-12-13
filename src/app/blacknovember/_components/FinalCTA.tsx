@@ -3,7 +3,7 @@ export default function FinalCTA() {
   return (
     <section className="final">
       <div className="wrap narrow">
-        <p className="eyebrow">BLACK NOVEMBER WOA TALK</p>
+        <p translate="no" className="eyebrow notranslate">BLACK NOVEMBER WOA TALK</p>
         <h2>
           SEU INGLÊS.
           <br />

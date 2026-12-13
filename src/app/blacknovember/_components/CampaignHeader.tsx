@@ -7,13 +7,15 @@ export default function CampaignHeader() {
           width="447"
           height="559"
           alt="WOA Talk"
+          translate="no"
+          className="notranslate"
         />
       </a>
       <div className="campaign-lockup">
-        <b>
+        <b translate="no" className="notranslate">
           BLACK <mark>NOVEMBER</mark>
         </b>
-        <span>WOA TALK / 2026</span>
+        <span translate="no" className="notranslate">WOA TALK / 2026</span>
       </div>
       <a className="header-cta" href="#inscricao">
         Inscrição gratuita ↗

@@ -26,7 +26,7 @@ export default function BenefitsSection() {
               NO SEU INGLÊS.
             </h3>
             <p>
-              Conheça as jornadas gamificadas do WOA Talk Starter e mantenha
+              Conheça as jornadas gamificadas do <span translate="no" className="notranslate">WOA Talk Starter</span> e mantenha
               contato com o idioma na sua rotina.
             </p>
             <div className="big-number">

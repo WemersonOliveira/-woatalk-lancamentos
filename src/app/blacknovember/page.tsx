@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main>
+    <main id="conteudo">
       <a className="skip" href="#oferta">
         Pular para o conteúdo
       </a>

@@ -12,13 +12,13 @@ export default function BlackNovemberHero() {
   return (
     <section className="hero" id="oferta">
       <div className="hero-inner">
-        <p className="eyebrow">BLACK NOVEMBER WOA TALK</p>
+        <p translate="no" className="eyebrow notranslate">BLACK NOVEMBER WOA TALK</p>
         <h1>
           <span>30 DIAS</span>
           <mark>GRÁTIS.</mark>
         </h1>
         <h2>
-          DE WOA TALK STARTER
+          DE <b translate="no" className="notranslate" style={{ fontWeight: "inherit" }}>WOA TALK STARTER</b>
           <br />
           <span>+ 4 AULAS AO VIVO</span>
         </h2>
