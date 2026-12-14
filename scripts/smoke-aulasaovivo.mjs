@@ -14,7 +14,7 @@ const get = (path) =>
 
 // Validação da página principal e Aulas ao Vivo
 
-for (const path of ["/", "/aulasaovivo"]) {
+for (const path of ["/aulasaovivo"]) {
   test(`Rota principal: ${path}`, async () => {
     const response = await get(path);
 
@@ -36,7 +36,6 @@ for (const path of ["/", "/aulasaovivo"]) {
 const campaignRoutes = [
   "/superaulas",
   "/blacknovember",
-  "/blacknovember/superaulas",
 ];
 
 for (const path of campaignRoutes) {
@@ -118,4 +117,32 @@ for (const name of images) {
 
     await response.body?.cancel();
   });
+}
+
+// Exact legacy routes must keep all campaign query parameters.
+for (const [source, destination] of [["/", "/aulasaovivo"], ["/blacknovember/superaulas", "/superaulas"]]) {
+  for (const query of ["", "?utm_source=teste&utm_medium=email&utm_campaign=aulas&utm_content=a%2Bb&utm_term=ingles&tag=1&tag=2"]) {
+    test(`Redirect: ${source}${query}`, async () => {
+      const response = await get(source + query);
+      assert.equal(response.status, 308);
+      const location = response.headers.get("location");
+      assert.ok(location);
+      const target = new URL(location, base);
+      assert.equal(target.origin, new URL(base).origin);
+      assert.equal(target.pathname, destination);
+      assert.deepEqual([...target.searchParams], [...new URL(source + query, base).searchParams]);
+      await response.body?.cancel();
+    });
+  }
+}
+for (let lesson = 1; lesson <= 4; lesson++) {
+  for (const prefix of ["/materials", "/blacknovember/superaulas/materials"]) {
+    test(`Superaulas PDF: ${prefix}/aula-${lesson}.pdf`, async () => {
+      const response = await get(`${prefix}/aula-${lesson}.pdf`);
+      assert.equal(response.status, 200);
+      assert.match(response.headers.get("content-type") ?? "", /application\/pdf/);
+      const bytes = Buffer.from(await response.arrayBuffer());
+      assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-");
+    });
+  }
 }

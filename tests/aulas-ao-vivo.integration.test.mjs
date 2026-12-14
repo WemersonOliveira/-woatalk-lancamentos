@@ -1,3 +1,4 @@
+import { lessonCatalog } from "../lib/lesson-catalog.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,7 +28,7 @@ test("Aulas ao Vivo references local assets already included in the project", ()
     "/aulas-ao-vivo/materials/aula-2.pdf",
     "/aulas-ao-vivo/materials/aula-3.pdf",
     "/aulas-ao-vivo/materials/aula-4.pdf",
-  ]) assert.ok(page.includes(path), `Referência local ausente: ${path}`);
+  ]) assert.ok(lessonCatalog.some((lesson) => `/aulas-ao-vivo${lesson.pdf}` === path || `/aulas-ao-vivo${lesson.image}` === path), `Referência local ausente: ${path}`);
 
   for (const path of [
     "public/aulas-ao-vivo/images/Alunos seção1.png",

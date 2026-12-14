@@ -5,7 +5,7 @@ export const metadata = { title: "Privacidade | WOA Talk" };
 export default function Privacy() {
   return (
     <main className="privacy-page">
-      <a href={assetPath("/")}>← Voltar às Super Aulas</a>
+      <a href="/superaulas">← Voltar às Super Aulas</a>
       <h1>Privacidade e proteção de dados</h1>
       <p>
         Esta página trata do cadastro e das comunicações das Super Aulas

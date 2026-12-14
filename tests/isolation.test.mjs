@@ -7,8 +7,8 @@ const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 test('somente a árvore /blacknovember expõe a campanha', () => {
   assert.deepEqual(readdirSync(new URL('../src/app/', import.meta.url)).sort(),
     ['blacknovember', 'layout.tsx', 'page.tsx']);
-  assert.ok(read('src/app/page.tsx').includes('redirect("/blacknovember")'));
-  assert.match(read('src/app/blacknovember/superaulas/page.tsx'), /As 4/);
+  assert.match(read("app/blacknovember/page.tsx"), /src\/app\/blacknovember\/page/);
+  assert.match(read('app/superaulas/page.tsx'), /As 4/);
   assert.doesNotMatch(read('src/app/layout.tsx'), /metadata|canonical|globals\.css/);
   const form = read('src/app/blacknovember/_components/LeadCaptureForm.tsx');
   assert.match(form, /fetch\("\/blacknovember\/api\/leads"/);

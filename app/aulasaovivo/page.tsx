@@ -1,3 +1,5 @@
+import { InstitutionalFooter } from "@/components/institutional-footer";
+import { lessonCatalog } from "@/lib/lesson-catalog.mjs";
 import type { Metadata } from "next";
 import "./aulas-ao-vivo.css";
 
@@ -27,12 +29,14 @@ const languages = [
   { name: "Russo", code: "ru" },
 ];
 
-const lessons = [
-  { number: "01", topic: "OCEANOS", title: "Destrave sua fala", description: "Apresente-se em inglês com confiança.", video: "https://www.youtube.com/watch?v=HG7y8aPbSrM", pdf: "/aulas-ao-vivo/materials/aula-1.pdf", theme: "ocean", image: "/aulas-ao-vivo/images/ocean.webp" },
-  { number: "02", topic: "TERRA", title: "Fale sobre o que você ama", description: "Converse sobre seus hobbies e interesses.", pdf: "/aulas-ao-vivo/materials/aula-2.pdf", theme: "earth", image: "/aulas-ao-vivo/images/eagle-sunset.webp" },
-  { number: "03", topic: "GALÁXIAS", title: "Fale sobre seu mundo", description: "Descreva sua cidade, clima e rotina.", video: "https://www.youtube.com/watch?v=qbGG8bF1D44", pdf: "/aulas-ao-vivo/materials/aula-3.pdf", theme: "galaxy", image: "/aulas-ao-vivo/images/galaxy.webp" },
-  { number: "04", topic: "SUA CARREIRA", title: "Inglês para sua carreira", description: "Fale sobre sua profissão e seus próximos passos.", video: "https://www.youtube.com/watch?v=sIpWbY6U9Gc", pdf: "/aulas-ao-vivo/materials/aula-4.pdf", theme: "career", image: "/aulas-ao-vivo/images/eagle.webp" },
-];
+const lessons = lessonCatalog.map((lesson) => ({
+  ...lesson,
+  number: String(lesson.id).padStart(2, "0"),
+  video: lesson.youtubeId ? `https://www.youtube.com/watch?v=${lesson.youtubeId}` : null,
+  pdf: `/aulas-ao-vivo${lesson.pdf}`,
+  image: `/aulas-ao-vivo${lesson.image}`,
+  theme: lesson.theme === "sunset" ? "earth" : lesson.theme === "eagle" ? "career" : lesson.theme,
+}));
 
 const clubPlans = [
   { term: "6 meses", original: "R$ 697", pix: "R$ 297", installment: "12x de R$ 29,00", href: "https://www.asaas.com/000/c/xjryjv84b8goduo7" },
@@ -390,55 +394,7 @@ export default function AulasAoVivoPage() {
           </div>
         </section>
 
-        <footer className="site-footer" id="contato">
-          <div className="footer-main">
-            <div className="footer-company">
-              <a className="footer-brand-link" href="#inicio" aria-label="WOA Talk — início">
-                <img className="footer-brand-logo" src="/aulas-ao-vivo/images/woa-logo-header.webp" alt="WOA Talk" />
-              </a>
-              <p>SQN 409, Bloco J, Sala 305<br />Asa Norte, Brasília – DF<br />70857-100</p>
-              <p className="footer-tax-id">CNPJ 54.717.782/0001-03</p>
-            </div>
-
-            <div className="footer-column">
-              <h2>Enviar mensagem</h2>
-              <p>Entre em contato conosco:</p>
-              <a href="mailto:contato@woaeducacional.com.br">✉ &nbsp;contato@woaeducacional.com.br</a>
-              <a className="footer-whatsapp-link" href={whatsappUrl} target="_blank" rel="noreferrer">
-                <svg className="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.46 4.45-9.91 9.92-9.91a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.94 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z" />
-                </svg>
-                Fale com Mr. Oliver
-                <svg className="external-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7" /><path d="M7 7h10v10" />
-                </svg>
-              </a>
-            </div>
-
-            <div className="footer-column">
-              <h2>Páginas</h2>
-              <a href="#aulas">Cursos</a>
-              <a href="#experiencia">Comunidade</a>
-              <a href="#planos">Planos</a>
-            </div>
-
-            <div className="footer-column">
-              <h2>Redes sociais</h2>
-              <a href="https://www.instagram.com/mroliverwoa/" target="_blank" rel="noreferrer">
-                <span className="social-instagram-mark" aria-hidden="true">◎</span> &nbsp;Instagram · WOA Educacional
-                <svg className="external-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7" /><path d="M7 7h10v10" />
-                </svg>
-              </a>
-              <span>▣ &nbsp;Facebook · WOA Educacional</span>
-              <span>▶ &nbsp;YouTube · WOA Talk</span>
-            </div>
-          </div>
-
-          <div className="footer-bottom">
-            <span>WOA Idiomas | Todos os direitos reservados</span>
-          </div>
-        </footer>
+        <InstitutionalFooter privacyHref="/privacidade" />
       </main>
     </div>
   );

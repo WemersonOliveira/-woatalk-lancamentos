@@ -1,3 +1,4 @@
+import { lessonCatalog } from "./lesson-catalog.mjs";
 
 export type Lesson = {
   id: number;
@@ -10,48 +11,7 @@ export type Lesson = {
   image: string | null;
 };
 
-export const lessons: Lesson[] = [
-  {
-    id: 1,
-    title: "Destrave sua fala",
-    description: "Apresente-se em inglês com confiança.",
-    theme: "ocean",
-    topic: "OCEANOS",
-    youtubeId: "HG7y8aPbSrM",
-    pdf: "/materials/aula-1.pdf",
-    image: "/images/ocean.webp",
-  },
-  {
-    id: 2,
-    title: "Fale sobre o que você ama",
-    description: "Converse sobre seus hobbies e interesses.",
-    theme: "sunset",
-    topic: "TERRA",
-    youtubeId: "qbGG8bF1D44",
-    pdf: "/materials/aula-2.pdf",
-    image: "/images/eagle-sunset.webp",
-  },
-  {
-    id: 3,
-    title: "Fale sobre seu mundo",
-    description: "Descreva sua cidade, clima e rotina.",
-    theme: "galaxy",
-    topic: "GALÁXIAS",
-    youtubeId: "qbGG8bF1D44",
-    pdf: "/materials/aula-3.pdf",
-    image: "/images/galaxy.webp",
-  },
-  {
-    id: 4,
-    title: "Inglês para sua carreira",
-    description: "Fale sobre sua profissão e seus próximos passos.",
-    theme: "eagle",
-    topic: "SUA CARREIRA",
-    youtubeId: null,
-    pdf: "/materials/aula-4.pdf",
-    image: "/images/eagle.webp",
-  },
-];
+export const lessons: Lesson[] = lessonCatalog;
 
 export const lots = [
   { id: 1, dates: "01 a 08/11", start: "2026-11-01", end: "2026-11-08" },

@@ -13,8 +13,9 @@ test("os quatro PDFs são idênticos aos materiais da versão original funcional
     "ec5840164f46fa925c4f8a774ef8eb428d5379c7566d7d04ed4e812f5514c25d",
     "33c74517ae26a8405f224db5992edd699f639df6c1f95933640dbb568e420cab",
   ];
+  for (const prefix of ["public", "public/aulas-ao-vivo", "public/blacknovember/superaulas"]) {
   for (let aula = 1; aula <= 4; aula++) {
-    const path = new URL(`public/blacknovember/superaulas/materials/aula-${aula}.pdf`, root);
+    const path = new URL(`${prefix}/materials/aula-${aula}.pdf`, root);
     assert.ok(existsSync(path), `PDF da aula ${aula} ausente`);
     const bytes = readFileSync(path);
     assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-", `PDF ${aula} inválido`);
@@ -23,6 +24,7 @@ test("os quatro PDFs são idênticos aos materiais da versão original funcional
       expectedSha256[aula - 1],
       `PDF ${aula} diverge do arquivo original funcional`,
     );
+  }
   }
 });
 

@@ -14,7 +14,7 @@ test('Superaulas está integrada como rota interna do projeto principal', () => 
 
 test('Superaulas não depende mais de rewrite ou domínio Vercel externo', () => {
   assert.equal(read('vercel.json').trim(), '{}');
-  const source = read('src/app/blacknovember/superaulas/page.tsx');
+  const source = read('app/superaulas/page.tsx');
   assert.doesNotMatch(source, /woatalk-superaulas\.vercel\.app/);
   assert.match(source, /assetPath/);
 });

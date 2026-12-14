@@ -1,3 +1,6 @@
+import { InstitutionalFooter } from "@/components/institutional-footer";
+import type { Metadata } from "next";
+import styles from "./superaulas.module.css";
 
 import Image from "next/image";
 import { BrandLogo } from "@/components/brand-logo";
@@ -34,9 +37,18 @@ const icons = [
 
 export const dynamic = "force-dynamic";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "https://www.woatalk.com.br/superaulas" },
+};
+
 export default function Home() {
   return (
-    <>
+    <div
+      className={styles.page}
+      style={{
+        backgroundImage: `linear-gradient(to bottom, #031b30ee, #031b3099), url("${assetPath("/images/ocean-floor.webp")}")`,
+      }}
+    >
       <header className="site-header campaign-header">
         <BrandLogo
           priority
@@ -196,9 +208,6 @@ export default function Home() {
 
         <div
           className="content-shell"
-          style={{
-            backgroundImage: `linear-gradient(to bottom, #031b30 55%, #031b3055), url("${assetPath("/images/ocean-floor.webp")}")`,
-          }}
         >
           <section
             id="superaulas"
@@ -223,7 +232,7 @@ export default function Home() {
 
             <p className="section-footnote">
               Os quatro PDFs já estão disponíveis.
-              Assista à Aula 01; novos vídeos em breve.
+              Assista às aulas 01, 03 e 04. Aula 02 disponível somente em PDF.
             </p>
           </section>
 
@@ -311,29 +320,8 @@ export default function Home() {
         </div>
       </main>
 
-      <footer>
-        <BrandLogo />
+      <InstitutionalFooter privacyHref={assetPath("/privacidade")} />
 
-        <p>
-          WOA Exclusive · Black November 2026
-        </p>
-
-        <span>
-          WOA TALK — Sua jornada para destravar a
-          conversação!{" "}
-          <a href={assetPath("/privacidade")}>
-            Política de Privacidade
-          </a>
-        </span>
-      </footer>
-
-      <div className="review-banner">
-        PRÉVIA PARA REVISÃO{" "}
-        <span>
-          Vídeos das aulas 02 a 04 em breve.
-          Página ainda não publicada.
-        </span>
-      </div>
-    </>
+    </div>
   );
 }
